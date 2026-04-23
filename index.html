@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore the dramatic reading of Bram Stoker's Dracula. A gothic typography project featuring interactive bats and classic horror elements.">
+    <meta name="keywords" content="Dracula, Bram Stoker, Gothic, Typography, Horror, Vampire, Web Design">
+    <title>Dracula | Gothic Typography Project</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Metal+Mania&display=swap"
+        rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <style>
+        img {
+            max-width: 100%;
+        }
+
+        p {
+            max-width: 100%;
+        }
+
+        div {
+            max-width: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('castle.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Crimson Text', serif;
+            color: #f4f4f4;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.75);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .flex-container {
+            display: flex;
+            max-width: 1000px;
+            margin: 0 auto;
+            gap: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-left: 3px solid #b10000;
+        }
+
+        .main-column {
+            flex: 2;
+        }
+
+        .sidebar {
+            flex: 1;
+            background: rgba(177, 0, 0, 0.1);
+            padding: 20px;
+            border: 1px dashed #b10000;
+            font-size: 1rem;
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            font-family: 'Metal Mania', cursive;
+            color: #b10000;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-family: 'Metal Mania', cursive;
+            font-size: 4.5rem;
+            color: #b10000;
+            text-align: center;
+            text-shadow: 4px 4px 10px #000;
+            margin-top: 0;
+        }
+
+        .bat-image {
+            float: right;
+            width: 150px;
+            margin: 0 0 15px 15px;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 0 8px rgba(177, 0, 0, 0.6));
+        }
+
+        .intro::first-letter {
+            font: 5rem 'Metal Mania', cursive;
+            float: left;
+            color: #b10000;
+            margin-right: 8px;
+        }
+
+        .pull-quote {
+            font-style: italic;
+            font-size: 1.6rem;
+            color: #e0e0e0;
+            margin: 30px 0;
+            padding-left: 15px;
+            border-left: 5px solid #b10000;
+        }
+
+        p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #888;
+            clear: both;
+        }
+
+        .animated-bat {
+            position: absolute;
+            z-index: 1000;
+            cursor: grab;
+        }
+
+        .animated-bat:active {
+            cursor: grabbing;
+        }
+
+        .bat-1 {
+            left: 10%;
+            top: 20%;
+            width: 120px;
+        }
+
+        .bat-2 {
+            left: 35%;
+            top: 10%;
+            width: 180px;
+        }
+
+        .bat-3 {
+            left: 55%;
+            top: 40%;
+            width: 90px;
+        }
+
+        .bat-4 {
+            left: 80%;
+            top: 15%;
+            width: 140px;
+        }
+
+        .bat-5 {
+            left: 75%;
+            top: 60%;
+            width: 160px;
+        }
+
+        @media (max-width: 750px) {
+            .flex-container {
+                display: block;
+            }
+
+            p {
+                font-size: 1.5rem;
+                line-height: 2;
+            }
+
+            .bat-image {
+                max-width: 100%;
+                width: 100%;
+                float: none;
+            }
+        }
+
+        .settings-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            text-align: right;
+        }
+
+        .interact-btn {
+            background-color: rgba(177, 0, 0, 0.8);
+            color: #fff;
+            border: 1px solid #b10000;
+            padding: 8px 12px;
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-bottom: 8px;
+            box-sizing: border-box;
+        }
+
+        .interact-btn:hover {
+            background-color: rgba(255, 0, 0, 0.8);
+        }
+
+        #settings-btn {
+            width: auto;
+            margin-bottom: 0;
+            font-weight: bold;
+        }
+
+        #accessibility-panel {
+            display: none;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 15px 7px 15px;
+            border: 1px solid #b10000;
+            border-radius: 5px;
+            margin-top: 10px;
+            width: 150px;
+        }
+
+        body.high-contrast {
+            background: #000 !important;
+            color: #fff;
+        }
+
+        body.high-contrast .overlay {
+            background: #000;
+        }
+
+        body.high-contrast p,
+        body.high-contrast h1,
+        body.high-contrast h3,
+        body.high-contrast .pull-quote,
+        body.high-contrast footer {
+            color: #fff !important;
+            text-shadow: none !important;
+        }
+
+        body.high-contrast .intro::first-letter {
+            color: #fff !important;
+        }
+
+        body.high-contrast .flex-container,
+        body.high-contrast .sidebar {
+            background: #111;
+            border-color: #fff;
+        }
+
+        body.large-text p {
+            font-size: 1.5rem !important;
+            line-height: 1.9;
+        }
+
+        body.large-text .pull-quote {
+            font-size: 2rem;
+        }
+
+        body.large-text .sidebar {
+            font-size: 1.2rem;
+        }
+
+        body.large-text .interact-btn {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="large bat.png" alt="Animated Bat" class="animated-bat bat-1">
+    <img src="large bat.png" alt="Animated Bat" class="animated-bat bat-2">
+    <img src="large bat.png" alt="Animated Bat" class="animated-bat bat-3">
+    <img src="large bat.png" alt="Animated Bat" class="animated-bat bat-4">
+    <img src="large bat.png" alt="Animated Bat" class="animated-bat bat-5">
+
+    <div class="overlay">
+        <div class="settings-container">
+            <div style="font-size: 0.95rem; margin-bottom: 8px; color: rgba(255, 255, 255, 0.8); font-style: italic;">
+                Hint: You can drag the bats!
+            </div>
+            <button id="settings-btn" class="interact-btn">⚙️ Options</button>
+            <div id="accessibility-panel">
+                <button id="print-btn" class="interact-btn">Print Page</button>
+                <button id="contrast-btn" class="interact-btn">High Contrast</button>
+                <button id="text-size-btn" class="interact-btn">Larger Text</button>
+            </div>
+        </div>
+
+        <h1>Dracula</h1>
+
+        <div class="flex-container">
+            <main class="main-column">
+                <p class="intro">
+                    <img src="bat.jpg" alt="A gothic bat silhouette" class="bat-image">
+
+                    Left Munich at 8:35 P.M., on 1st May, arriving at Vienna early next morning; should have arrived at
+                    6:46, but train was delayed an hour. Budapest seems a wonderful place &mdash; the "Pearl of the
+                    Danube" &mdash; from the glimpse which I got of it from the train.
+                </p>
+
+                <blockquote class="pull-quote">
+                    &ldquo;I am Dracula; and I bid you welcome, Mr. Harker, to my house. Come in; the night air is
+                    chill.&rdquo;
+                </blockquote>
+
+                <p>
+                    The light of the lamps fell upon him &mdash; he was a man of cold and cruel aspect &mdash; and as he
+                    moved, his hand touched mine. I could not repress a shudder. It may have been that his presence was
+                    oppressive, but I felt a grip of steel &frac12; an inch thick would have been more merciful.
+                </p>
+            </main>
+
+            <aside class="sidebar">
+                <h3>Author Bio</h3>
+                <p><strong>Bram Stoker</strong> was an Irish author, best known today for his 1897 Gothic horror novel
+                    <em>Dracula</em>.
+                </p>
+                <p>Before writing, he spent years researching European folklore and mythological stories of vampires
+                    &trade;.</p>
+            </aside>
+        </div>
+
+        <footer>
+            Bram Stoker &copy; 1897 &bull; All Rights Reserved &reg; <br>
+        </footer>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $(".animated-bat").draggable();
+
+            $("#settings-btn").click(function () {
+                $("#accessibility-panel").slideToggle("fast");
+            });
+
+            $("#print-btn").click(function () {
+                window.print();
+            });
+
+            $("#contrast-btn").click(function () {
+                $("body").toggleClass("high-contrast");
+            });
+
+            $("#text-size-btn").click(function () {
+                $("body").toggleClass("large-text");
+            });
+        });
+    </script>
+</body>
+
+</html>
